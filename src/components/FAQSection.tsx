@@ -9,12 +9,12 @@ import { Heart } from "lucide-react";
 const FAQSection = () => {
   const faqs = [
     {
-      question: "How do I claim my $750 Target Reward?",
+      question: "How do I claim my $750 Petsmart Reward?",
       answer: "Simply click the 'Start Now' button, enter your basic info, complete required offers, and your reward will be processed."
     },
     {
       question: "Is this offer really free?",
-      answer: "Yes! There are no hidden fees. You just need to complete the required steps to qualify for your Target reward."
+      answer: "Yes! There are no hidden fees. You just need to complete the required steps to qualify for your Petsmart reward."
     },
     {
       question: "How long does it take to receive my reward?",
@@ -22,7 +22,7 @@ const FAQSection = () => {
     },
     {
       question: "Can I use this reward on any Target purchase?",
-      answer: "Absolutely! Your $750 Target reward can be used on any item in-store or online at Target.com."
+      answer: "Absolutely! Your $750 Petsmart reward can be used on any item in-store or online at Petsmart.com."
     },
     {
       question: "Is my information secure?",
