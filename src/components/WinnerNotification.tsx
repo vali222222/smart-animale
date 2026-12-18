@@ -1,5 +1,6 @@
+
 import { useState, useEffect } from "react";
-import { Heart, Gift, Sparkles } from "lucide-react";
+import { PawPrint, Gift, Sparkles } from "lucide-react";
 
 const femaleNames = [
   "Emma S.", "Olivia M.", "Sophia L.", "Isabella R.", "Mia K.",
@@ -26,12 +27,21 @@ const timeAgo = [
 
 const WinnerNotification = () => {
   const [isVisible, setIsVisible] = useState(false);
+
   const [currentWinner, setCurrentWinner] = useState({
     name: "",
     city: "",
     time: ""
   });
-  const [confetti, setConfetti] = useState<Array<{ id: number; left: number; delay: number; size: number }>>([]);
+
+  const [confetti, setConfetti] = useState<
+    Array<{
+      id: number;
+      left: number;
+      delay: number;
+      size: number;
+    }>
+  >([]);
 
   const generateWinner = () => {
     return {
@@ -67,7 +77,7 @@ const WinnerNotification = () => {
     // Hide after 4 seconds
     setTimeout(() => {
       setIsVisible(false);
-      
+
       // Show next notification after 4-5 seconds
       const nextDelay = 4000 + Math.random() * 1000;
       setTimeout(showNotification, nextDelay);
@@ -76,7 +86,7 @@ const WinnerNotification = () => {
 
   return (
     <>
-      {/* Confetti overlay when notification is visible */}
+      {/* PetSmart Paw Confetti */}
       {isVisible && (
         <div className="fixed inset-0 pointer-events-none z-[60] overflow-hidden">
           {confetti.map((piece) => (
@@ -89,9 +99,12 @@ const WinnerNotification = () => {
                 top: "-20px"
               }}
             >
-              <Heart 
-                className="text-primary fill-primary opacity-80"
-                style={{ width: piece.size, height: piece.size }}
+              <PawPrint
+                className="text-[#E51837] fill-[#E51837] opacity-80"
+                style={{
+                  width: piece.size,
+                  height: piece.size
+                }}
               />
             </div>
           ))}
@@ -101,40 +114,50 @@ const WinnerNotification = () => {
       {/* Notification toast */}
       <div
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-[70] transition-all duration-500 ease-out ${
-          isVisible 
-            ? "translate-y-0 opacity-100" 
+          isVisible
+            ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0"
         }`}
       >
-        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-float border border-primary/20 px-4 py-3 flex items-center gap-3 min-w-[280px] max-w-[340px]">
+        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-float border border-[#D6E6F3] px-4 py-3 flex items-center gap-3 min-w-[280px] max-w-[340px]">
+
           {/* Icon */}
           <div className="relative flex-shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gradient-target flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#E51837] to-[#C8102E] flex items-center justify-center">
               <Gift className="w-5 h-5 text-white" />
             </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#0064B1] rounded-full flex items-center justify-center">
               <Sparkles className="w-2.5 h-2.5 text-white" />
             </div>
           </div>
 
           {/* Content */}
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-foreground flex items-center gap-1">
-              <Heart className="w-3 h-3 text-primary fill-primary animate-heart-beat flex-shrink-0" />
-              <span className="truncate">{currentWinner.name}</span>
+            <p className="text-sm font-semibold text-[#172F49] flex items-center gap-1">
+              <PawPrint className="w-3 h-3 text-[#E51837] fill-[#E51837] flex-shrink-0" />
+              <span className="truncate">
+                {currentWinner.name}
+              </span>
             </p>
-            <p className="text-xs text-muted-foreground">
-              claimed their <span className="text-primary font-semibold">$750 Reward</span>
+
+            <p className="text-xs text-[#49647E]">
+              Example{" "}
+              <span className="text-[#E51837] font-semibold">
+                $750 Reward
+              </span>
             </p>
-            <p className="text-[10px] text-muted-foreground/70">
-              {currentWinner.city} • {currentWinner.time}
+
+            <p className="text-[10px] text-[#71869A]">
+              Demo • {currentWinner.city}
             </p>
           </div>
 
-          {/* Close indicator */}
+          {/* Indicator */}
           <div className="flex-shrink-0">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-[#0064B1] animate-pulse" />
           </div>
+
         </div>
       </div>
     </>
