@@ -142,7 +142,7 @@ const WinnerNotification = () => {
             </p>
 
             <p className="text-xs text-[#49647E]">
-              Example{" "}
+              claimed their{" "}
               <span className="text-[#E51837] font-semibold">
                 $750 Reward
               </span>
