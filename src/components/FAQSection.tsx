@@ -8,20 +8,20 @@ import {
 const FAQSection = () => {
   const faqs = [
     {
-      question: "How do I claim my $750 Petsmart Reward?",
+      question: "How do I claim my $750 PetSmart Reward?",
       answer: "Simply click the 'Start Now' button, enter your basic info, complete required offers, and your reward will be processed."
     },
     {
       question: "Is this offer really free?",
-      answer: "Yes! There are no hidden fees. You just need to complete the required steps to qualify for your Petsmart reward."
+      answer: "Yes! There are no hidden fees. You just need to complete the required steps to qualify for your PetSmart reward."
     },
     {
       question: "How long does it take to receive my reward?",
       answer: "Once you've completed all required steps, your Target reward will be processed and delivered within 24-48 business hours."
     },
     {
-      question: "Can I use this reward on any Target purchase?",
-      answer: "Absolutely! Your $750 Petsmart reward can be used on any item in-store or online at Petsmart.com."
+      question: "Can I use this reward on any PetSmart purchase?",
+      answer: "Absolutely! Your $750 Petsmart reward can be used on any item in-store or online at PetSmart.com."
     },
     {
       question: "Is my information secure?",
